@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Лаборатория IoT</title>
+  <link rel="stylesheet" href="interface.css">
+  <script defer src="models.js"></script>
+  <script defer src="interface.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a href="#climate" class="brand"><span class="brand-mark" aria-hidden="true"></span>Лаборатория IoT</a>
+    <nav aria-label="Проекты">
+      <a href="#climate" data-project="climate"><span class="nav-icon" aria-hidden="true">≋</span>Микроклимат</a>
+      <a href="#parking" data-project="parking"><span class="nav-icon" aria-hidden="true">P</span>Умная парковка</a>
+      <a href="#lighting" data-project="lighting"><span class="nav-icon" aria-hidden="true">☼</span>Освещение</a>
+    </nav>
+    <div class="sidebar-note"><span class="dot"></span>Имитационные модели</div>
+  </aside>
+
+  <main>
+    <header class="page-header">
+      <div>
+        <h1 id="title"></h1>
+        <p id="intro"></p>
+      </div>
+      <button type="button" class="button secondary" id="export">Скачать CSV <span aria-hidden="true">↓</span></button>
+    </header>
+
+    <section class="metrics" id="metrics" aria-label="Показатели"></section>
+
+    <div class="workspace">
+      <section class="card display" aria-labelledby="display-title">
+        <div class="card-header">
+          <div>
+            <h2 id="display-title"></h2>
+            <p id="display-description"></p>
+          </div>
+          <span class="pill" id="display-status"></span>
+        </div>
+        <div id="display-body"></div>
+        <div class="timeline">
+          <div class="timeline-labels">
+            <label for="timeline">Время модели</label>
+            <output id="time">0 мин</output>
+          </div>
+          <input id="timeline" type="range" min="0" max="59" value="0">
+        </div>
+      </section>
+
+      <section class="card controls" aria-labelledby="settings-title">
+        <h2 id="settings-title">Настройки опыта</h2>
+        <form id="settings">
+          <div class="field">
+            <label for="scenario">Сценарий</label>
+            <select id="scenario" name="scenario"></select>
+          </div>
+          <div id="parameters"></div>
+        </form>
+        <div class="simulation-buttons">
+          <button type="button" class="button primary" id="play">Запустить</button>
+          <button type="button" class="button secondary" id="step">Шаг +1</button>
+          <button type="button" class="button text-button" id="reset">Сбросить время</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="card loop" aria-labelledby="loop-title">
+      <div class="card-header">
+        <div>
+          <h2 id="loop-title">Контур управления</h2>
+          <p id="loop-object"></p>
+        </div>
+      </div>
+      <dl class="loop-stages" id="loop-stages"></dl>
+    </section>
+  </main>
+</body>
+</html>
